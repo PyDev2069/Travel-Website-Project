@@ -1,0 +1,34 @@
+.navbar{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: rgb(33, 32, 29);
+    padding: 15px 40px;
+    margin: none;
+    color: white;
+    
+}
+.logo{
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    text-decoration: none;    
+}
+.nav-links{
+    display: flex;    
+    gap: 25px;
+    list-style: none;
+    justify-content: space-around;
+    padding-right: 60px;
+}
+a{
+    text-decoration: none;
+    color: white;
+}
+a:hover{
+    color: rgb(235, 249, 31);
+    transition: 0.4s ease-in;
+}
+.logo:hover{
+    color: orchid;
+    text-decoration: underline;
+    transition: 0.3s ease-in-out;    
+}
