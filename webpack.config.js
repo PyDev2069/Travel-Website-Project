@@ -10,6 +10,8 @@ module.exports = {
     path: path.resolve(__dirname, "dist"),
     filename: "bundle.js",
     clean: true,
+    // ✅ Required for React Router — ensures assets are always found from root
+    publicPath: "/",
   },
 
   resolve: {
@@ -18,7 +20,7 @@ module.exports = {
 
   module: {
     rules: [
-      // ✅ Fix for roughjs/excalidraw ESM fully-specified errors
+      // Fix for roughjs/excalidraw ESM fully-specified errors
       {
         test: /\.m?js$/,
         include: /node_modules/,
@@ -27,7 +29,7 @@ module.exports = {
         },
       },
 
-      // Your app source files
+      // App source files
       {
         test: /\.(js|jsx)$/,
         exclude: /node_modules/,
@@ -47,7 +49,7 @@ module.exports = {
         use: ["style-loader", "css-loader", "sass-loader"],
       },
 
-      // ✅ Required for excalidraw's own CSS
+      // Required for excalidraw's own CSS
       {
         test: /\.css$/,
         use: ["style-loader", "css-loader"],
@@ -66,5 +68,9 @@ module.exports = {
     hot: true,
     port: 3000,
     open: true,
+    // ✅ THIS is the key addition — without it, refreshing any page
+    // other than "/" gives a 404 because the dev server looks for
+    // an actual file at that path instead of letting React Router handle it
+    historyApiFallback: true,
   },
 };

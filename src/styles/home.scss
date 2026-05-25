@@ -1,0 +1,330 @@
+// ─── Fonts ────────────────────────────────────────────────────────────────
+// We pull two Google Fonts:
+//   Playfair Display → headings / logo-style text (elegant, editorial)
+//   Lato             → body copy (clean, readable)
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap");
+
+// ─── Design tokens ────────────────────────────────────────────────────────
+$dark:        #1a1a1a;
+$dark-mid:    #21201d;   // matches your existing navbar colour
+$gold:        #c9a84c;
+$gold-light:  #e8c97a;
+$white:       #ffffff;
+$off-white:   #f5f2ec;
+$text-muted:  #9a9a8a;
+$slider-h:    88vh;      // height of the hero slider
+
+// ─── HOME WRAPPER ─────────────────────────────────────────────────────────
+.home {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: $off-white;
+  font-family: "Lato", sans-serif;
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
+// IMAGE SLIDER
+// ═══════════════════════════════════════════════════════════════════════════
+
+.slider {
+  position: relative;
+  width: 100%;
+  height: $slider-h;
+  overflow: hidden;
+  background: $dark;
+
+  // ── Track: all slides stacked on top of each other ──
+  &__track {
+    position: relative;
+    width: 100%;
+    height: 100%;
+  }
+
+  // ── Individual slide ──
+  &__slide {
+    position: absolute;
+    inset: 0;                         // top/right/bottom/left: 0
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    // Hidden by default
+    opacity: 0;
+    transform: scale(1.04);           // subtle Ken Burns start state
+    transition:
+      opacity 0.8s ease,
+      transform 6s ease;              // slow zoom while visible = Ken Burns
+
+    // Active slide
+    &--active {
+      opacity: 1;
+      transform: scale(1);
+      z-index: 1;
+    }
+  }
+
+  // ── Dark overlay so caption text is always legible ──
+  &__overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0.10) 0%,
+      rgba(0, 0, 0, 0.45) 60%,
+      rgba(0, 0, 0, 0.70) 100%
+    );
+  }
+
+  // ── Caption block (bottom-left) ──
+  &__caption {
+    position: absolute;
+    bottom: 90px;
+    left: 60px;
+    z-index: 2;
+    color: $white;
+
+    // Start invisible/shifted — animated in when active
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.6s ease 0.5s, transform 0.6s ease 0.5s;
+
+    &--visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  &__location {
+    display: block;
+    font-family: "Lato", sans-serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: $gold-light;
+    margin-bottom: 10px;
+  }
+
+  &__tagline {
+    font-family: "Playfair Display", serif;
+    font-size: clamp(1.8rem, 3.5vw, 3rem);
+    font-weight: 700;
+    line-height: 1.2;
+    max-width: 600px;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
+  }
+
+  // ── Prev / Next arrow buttons ──
+  &__arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 3;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    color: $white;
+    font-size: 2.8rem;
+    line-height: 1;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(4px);
+    transition: background 0.25s ease, transform 0.2s ease;
+
+    &:hover {
+      background: rgba(201, 168, 76, 0.45);
+      transform: translateY(-50%) scale(1.08);
+    }
+
+    &--left  { left: 24px; }
+    &--right { right: 24px; }
+  }
+
+  // ── Dot indicators ──
+  &__dots {
+    position: absolute;
+    bottom: 28px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 3;
+    display: flex;
+    gap: 10px;
+  }
+
+  &__dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(255, 255, 255, 0.40);
+    cursor: pointer;
+    padding: 0;
+    transition: background 0.3s ease, transform 0.3s ease;
+
+    &--active {
+      background: $gold;
+      transform: scale(1.35);
+    }
+
+    &:hover:not(&--active) {
+      background: rgba(255, 255, 255, 0.70);
+    }
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
+// WELCOME STRIP
+// ═══════════════════════════════════════════════════════════════════════════
+
+.home__welcome {
+  padding: 72px 10%;
+  text-align: center;
+  background: $off-white;
+
+  &-title {
+    font-family: "Playfair Display", serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    color: $dark;
+    margin-bottom: 20px;
+
+    // Decorative gold underline
+    &::after {
+      content: "";
+      display: block;
+      width: 60px;
+      height: 3px;
+      background: $gold;
+      margin: 16px auto 0;
+      border-radius: 2px;
+    }
+  }
+
+  &-body {
+    font-size: 1.1rem;
+    color: #555;
+    line-height: 1.85;
+    max-width: 680px;
+    margin: 0 auto;
+    font-weight: 300;
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
+// FOOTER
+// ═══════════════════════════════════════════════════════════════════════════
+
+.footer {
+  background: $dark;
+  color: $white;
+  font-family: "Lato", sans-serif;
+  margin-top: auto;   // pushes footer to bottom when page is short
+
+  // ── Top grid ──
+  &__top {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1.4fr;
+    gap: 48px;
+    padding: 60px 8%;
+
+    @media (max-width: 900px) {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    @media (max-width: 520px) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  // ── Brand column ──
+  &__logo {
+    display: block;
+    font-family: "Playfair Display", serif;
+    font-size: 1.6rem;
+    color: $gold;
+    text-decoration: none;
+    margin-bottom: 16px;
+
+    &:hover { color: $gold-light; }
+  }
+
+  &__tagline {
+    font-size: 0.92rem;
+    color: $text-muted;
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  // ── Generic column ──
+  &__heading {
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: $gold;
+    margin-bottom: 20px;
+  }
+
+  &__links {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    a {
+      color: $text-muted;
+      text-decoration: none;
+      font-size: 0.92rem;
+      transition: color 0.2s ease;
+
+      &:hover { color: $white; }
+    }
+  }
+
+  &__contact-text {
+    color: $text-muted;
+    font-size: 0.88rem;
+    margin-bottom: 18px;
+  }
+
+  &__social {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  &__social-link {
+    color: $text-muted;
+    text-decoration: none;
+    font-size: 0.88rem;
+    transition: color 0.2s ease;
+
+    &:hover { color: $gold-light; }
+  }
+
+  // ── Bottom bar ──
+  &__bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.82rem;
+    color: $text-muted;
+
+    @media (max-width: 520px) {
+      flex-direction: column;
+      gap: 8px;
+      text-align: center;
+    }
+
+    a {
+      color: $gold;
+      text-decoration: none;
+
+      &:hover { text-decoration: underline; }
+    }
+  }
+}

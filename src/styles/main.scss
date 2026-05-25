@@ -8,7 +8,9 @@ html,
 body,
 #root {
   width: 100%;
-  height: 100%;
-  overflow: hidden;
+  // ✅ REMOVED: height: 100% and overflow: hidden
+  // Those two lines were locking the page to the viewport height,
+  // meaning nothing below the navbar could ever be scrolled to.
+  // Now pages are free to grow and scroll naturally.
   font-family: Arial, sans-serif;
 }
